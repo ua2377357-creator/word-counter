@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Character Counter With Spaces — Free Online Character Count</title>
+<meta name="description" content="Free character counter with spaces and without spaces. Count characters, words, sentences and paragraphs instantly in your browser. No sign-up, nothing uploaded.">
+<link rel="canonical" href="https://ua2377357-creator.github.io/word-counter/character-counter/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Character Counter With Spaces — Free Online">
+<meta property="og:description" content="Count characters with and without spaces instantly. Free, no sign-up, runs in your browser.">
+<meta property="og:url" content="https://ua2377357-creator.github.io/word-counter/character-counter/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I count characters with spaces?","acceptedAnswer":{"@type":"Answer","text":"Paste or type your text into the box. The Characters with spaces total updates instantly and includes every letter, number, punctuation mark, space and line break."}},
+{"@type":"Question","name":"What is the difference between characters with and without spaces?","acceptedAnswer":{"@type":"Answer","text":"Characters with spaces counts everything, which is what most social platforms, SMS and search snippets use. Characters without spaces removes spaces, tabs and line breaks, which some schools, translators and job forms ask for."}},
+{"@type":"Question","name":"Is this character counter free and private?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free with no sign-up, and counting happens in your browser, so your text is never uploaded or stored."}}
+]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:#f7f7f5;--card:#fff;--ink:#191919;--mut:#666;--acc:#2563eb;--line:#e5e5e0}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--card:#1e1e1e;--ink:#f2f2f2;--mut:#aaa;--line:#333}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:2rem;line-height:1.15;margin:.2em 0 .3em}h2{margin-top:1.6em}
+.sub{color:var(--mut);margin-top:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:1.7rem;line-height:1.1}.stat span{color:var(--mut);font-size:.85rem}
+textarea{width:100%;min-height:220px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:1.05rem;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+button,select{font:inherit;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+#limitMsg{color:var(--mut)}#limitMsg.over{color:#dc2626;font-weight:600}
+a{color:var(--acc)}footer{margin-top:40px;color:var(--mut);font-size:.92rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Character Counter With Spaces</h1>
+<p class="sub">Free online character count — with spaces and without spaces, updated as you type. No sign-up, and your text never leaves your browser.</p>
+
+<div class="stats" aria-live="polite">
+<div class="stat"><b id="withSpaces">0</b><span>Characters with spaces</span></div>
+<div class="stat"><b id="withoutSpaces">0</b><span>Characters without spaces</span></div>
+<div class="stat"><b id="words">0</b><span>Words</span></div>
+<div class="stat"><b id="sentences">0</b><span>Sentences</span></div>
+<div class="stat"><b id="paragraphs">0</b><span>Paragraphs</span></div>
+</div>
+
+<textarea id="text" placeholder="Type or paste your text here…" aria-label="Text to count"></textarea>
+
+<div class="row">
+<label for="limit">Check against a limit:</label>
+<select id="limit">
+<option value="0">No limit</option>
+<option value="160">SMS / meta description (160)</option>
+<option value="280">X post (280)</option>
+<option value="2200">Instagram caption (2,200)</option>
+<option value="3000">LinkedIn post (3,000)</option>
+</select>
+<span id="limitMsg"></span>
+</div>
+<div class="row">
+<button class="primary" id="copy" type="button">Copy text</button>
+<button id="clear" type="button">Clear</button>
+</div>
+
+<h2>Characters with spaces vs without spaces</h2>
+<p><strong>Characters with spaces</strong> counts every letter, number, punctuation mark, space and line break. This is the number most limits use — social posts, SMS messages, meta descriptions and application forms usually include spaces.</p>
+<p><strong>Characters without spaces</strong> removes spaces, tabs and line breaks. Some schools, translators and job forms ask for this version, so this counter shows both side by side and you never have to guess which one a form means.</p>
+
+<h2>How to use this character counter</h2>
+<p>Paste or type your text in the box above. Both character totals, plus words, sentences and paragraphs, update on every keystroke. Pick a limit if you are writing to a fixed size, and the counter tells you how many characters you have left. When you are done, copy the text back with one click.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Does this counter include spaces and line breaks?</h3>
+<p>Yes — the “with spaces” total includes spaces and line breaks, matching how most platforms count. The “without spaces” total removes them.</p>
+<h3>Is my text uploaded anywhere?</h3>
+<p>No. Counting runs entirely in your browser with JavaScript. Nothing is sent to a server or stored.</p>
+<h3>What if I need a full word count too?</h3>
+<p>Use the <a href="https://ua2377357-creator.github.io/word-counter/">Free Word Counter Online</a> for word count, keyword density, reading time and more. For everyday maths, try the <a href="https://ua2377357-creator.github.io/calculator-hub/">Free Calculator Hub</a>.</p>
+
+<footer>Free character counter with spaces — no sign-up, private, works on phone and desktop.</footer>
+</main>
+<script>
+const t=document.getElementById('text'),lim=document.getElementById('limit');
+function graphemes(s){try{return [...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(s)].length}catch(e){return [...s].length}}
+function update(){
+  const s=t.value;
+  const withS=graphemes(s);
+  const withoutS=graphemes(s.replace(/\s/g,''));
+  const words=(s.trim().match(/\S+/g)||[]).length;
+  const sentences=(s.match(/[^.!?۔؟]+[.!?۔؟]+/g)||[]).length;
+  const paragraphs=s.trim()?s.trim().split(/\n\s*\n/).length:0;
+  document.getElementById('withSpaces').textContent=withS.toLocaleString();
+  document.getElementById('withoutSpaces').textContent=withoutS.toLocaleString();
+  document.getElementById('words').textContent=words.toLocaleString();
+  document.getElementById('sentences').textContent=sentences.toLocaleString();
+  document.getElementById('paragraphs').textContent=paragraphs.toLocaleString();
+  const L=+lim.value,msg=document.getElementById('limitMsg');
+  if(!L){msg.textContent='';msg.className=''}
+  else if(withS<=L){msg.textContent=(L-withS).toLocaleString()+' characters left';msg.className=''}
+  else{msg.textContent=(withS-L).toLocaleString()+' characters over the limit';msg.className='over'}
+}
+t.addEventListener('input',update);lim.addEventListener('change',update);
+document.getElementById('clear').onclick=()=>{t.value='';update();t.focus()};
+document.getElementById('copy').onclick=async e=>{try{await navigator.clipboard.writeText(t.value);e.target.textContent='Copied!';setTimeout(()=>e.target.textContent='Copy text',1500)}catch(_){t.select();document.execCommand('copy')}};
+update();
+</script>
+</body>
+</html>
