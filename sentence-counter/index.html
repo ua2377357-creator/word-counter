@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentence Counter — Free Online Sentence Count</title>
+<meta name="description" content="Free sentence counter online. Count sentences, words, characters and paragraphs instantly, with average words per sentence. No sign-up, nothing uploaded.">
+<link rel="canonical" href="https://ua2377357-creator.github.io/word-counter/sentence-counter/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sentence Counter — Free Online">
+<meta property="og:description" content="Count sentences instantly, with average words per sentence. Free, no sign-up, runs in your browser.">
+<meta property="og:url" content="https://ua2377357-creator.github.io/word-counter/sentence-counter/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How does this sentence counter count sentences?","acceptedAnswer":{"@type":"Answer","text":"It counts groups of text ending in a full stop, question mark or exclamation mark. Text without ending punctuation is counted as one sentence so a draft in progress still shows a sensible total."}},
+{"@type":"Question","name":"What is a good average sentence length?","acceptedAnswer":{"@type":"Answer","text":"For most writing, an average of about 15 to 20 words per sentence reads clearly. Mixing shorter and longer sentences usually reads better than keeping every sentence the same length."}},
+{"@type":"Question","name":"Is this sentence counter free and private?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free with no sign-up, and counting happens in your browser, so your text is never uploaded or stored."}}
+]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:#f7f7f5;--card:#fff;--ink:#191919;--mut:#666;--acc:#2563eb;--line:#e5e5e0}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--card:#1e1e1e;--ink:#f2f2f2;--mut:#aaa;--line:#333}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:2rem;line-height:1.15;margin:.2em 0 .3em}h2{margin-top:1.6em}
+.sub{color:var(--mut);margin-top:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:1.7rem;line-height:1.1}.stat span{color:var(--mut);font-size:.85rem}
+textarea{width:100%;min-height:220px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:1.05rem;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+button{font:inherit;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+a{color:var(--acc)}footer{margin-top:40px;color:var(--mut);font-size:.92rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Sentence Counter</h1>
+<p class="sub">Free online sentence count — sentences, words and average sentence length, updated as you type. No sign-up, and your text never leaves your browser.</p>
+
+<div class="stats" aria-live="polite">
+<div class="stat"><b id="sentences">0</b><span>Sentences</span></div>
+<div class="stat"><b id="words">0</b><span>Words</span></div>
+<div class="stat"><b id="avgWords">0</b><span>Avg words / sentence</span></div>
+<div class="stat"><b id="characters">0</b><span>Characters with spaces</span></div>
+<div class="stat"><b id="paragraphs">0</b><span>Paragraphs</span></div>
+</div>
+
+<textarea id="text" placeholder="Type or paste your text here…" aria-label="Text to count"></textarea>
+
+<div class="row">
+<button class="primary" id="copy" type="button">Copy text</button>
+<button id="clear" type="button">Clear</button>
+</div>
+
+<h2>Why count sentences?</h2>
+<p>Sentence count shows the rhythm of your writing. Teachers and editors use it to check whether a piece is broken into readable parts, and writers use average sentence length to spot paragraphs where every sentence runs long. Short sentences land quickly; longer ones carry detail. A healthy mix of both usually reads best.</p>
+
+<h2>How to use this sentence counter</h2>
+<p>Paste or type your text in the box above. The sentence total, word count and average words per sentence update on every keystroke. If the average climbs well above 20, look for a sentence you can split in two; if it sits under 8 everywhere, some short sentences can be joined.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How does this counter count sentences?</h3>
+<p>It counts groups of text ending in a full stop, question mark or exclamation mark. Text with no ending punctuation yet counts as one sentence, so a draft in progress still shows a sensible total.</p>
+<h3>What is a good average sentence length?</h3>
+<p>For most writing, about 15–20 words per sentence reads clearly. Mixing shorter and longer sentences usually reads better than keeping every sentence the same length.</p>
+<h3>Is my text uploaded anywhere?</h3>
+<p>No. Counting runs entirely in your browser with JavaScript. Nothing is sent to a server or stored.</p>
+<h3>Need a full word or character count too?</h3>
+<p>Use the <a href="https://ua2377357-creator.github.io/word-counter/">Free Word Counter Online</a> for word count, keyword density and reading time, or the <a href="https://ua2377357-creator.github.io/word-counter/character-counter/">Character Counter With Spaces</a> for character limits.</p>
+
+<footer>Free sentence counter — no sign-up, private, works on phone and desktop.</footer>
+</main>
+<script>
+const t=document.getElementById('text');
+function update(){
+  const s=t.value, trimmed=s.trim();
+  const words=(trimmed.match(/\S+/g)||[]).length;
+  let sentences=(s.match(/[^.!?۔؟]+[.!?۔؟]+/g)||[]).filter(x=>/\S/.test(x)).length;
+  if(trimmed && sentences===0) sentences=1;
+  const paragraphs=trimmed?trimmed.split(/\n\s*\n/).length:0;
+  document.getElementById('sentences').textContent=sentences.toLocaleString();
+  document.getElementById('words').textContent=words.toLocaleString();
+  document.getElementById('avgWords').textContent=sentences?(words/sentences).toFixed(1):'0';
+  document.getElementById('characters').textContent=[...s].length.toLocaleString();
+  document.getElementById('paragraphs').textContent=paragraphs.toLocaleString();
+}
+t.addEventListener('input',update);
+document.getElementById('clear').onclick=()=>{t.value='';update();t.focus()};
+document.getElementById('copy').onclick=async e=>{try{await navigator.clipboard.writeText(t.value);e.target.textContent='Copied!';setTimeout(()=>e.target.textContent='Copy text',1500)}catch(_){t.select();document.execCommand('copy')}};
+update();
+</script>
+</body>
+</html>
