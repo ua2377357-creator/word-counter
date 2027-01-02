@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paragraph Counter — Free Online Paragraph Count</title>
+<meta name="description" content="Free paragraph counter online. Count paragraphs, words, sentences and characters instantly, with average words per paragraph. No sign-up, nothing uploaded.">
+<link rel="canonical" href="https://ua2377357-creator.github.io/word-counter/paragraph-counter/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paragraph Counter — Free Online">
+<meta property="og:description" content="Count paragraphs instantly, with average words per paragraph. Free, no sign-up, runs in your browser.">
+<meta property="og:url" content="https://ua2377357-creator.github.io/word-counter/paragraph-counter/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How does this paragraph counter count paragraphs?","acceptedAnswer":{"@type":"Answer","text":"A paragraph is a block of text separated from the next block by a blank line. Single line breaks inside a block do not start a new paragraph, which matches how essays, articles and documents are normally structured."}},
+{"@type":"Question","name":"How long should a paragraph be?","acceptedAnswer":{"@type":"Answer","text":"For most writing, a paragraph of about 40 to 150 words works well. Online articles often use shorter paragraphs of two to four sentences so the page is easy to scan on a phone."}},
+{"@type":"Question","name":"Is this paragraph counter free and private?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free with no sign-up, and counting happens in your browser, so your text is never uploaded or stored."}}
+]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:#f7f7f5;--card:#fff;--ink:#191919;--mut:#666;--acc:#2563eb;--line:#e5e5e0}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--card:#1e1e1e;--ink:#f2f2f2;--mut:#aaa;--line:#333}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:2rem;line-height:1.15;margin:.2em 0 .3em}h2{margin-top:1.6em}
+.sub{color:var(--mut);margin-top:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:1.7rem;line-height:1.1}.stat span{color:var(--mut);font-size:.85rem}
+textarea{width:100%;min-height:220px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:1.05rem;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+button{font:inherit;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+a{color:var(--acc)}footer{margin-top:40px;color:var(--mut);font-size:.92rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Paragraph Counter</h1>
+<p class="sub">Free online paragraph count — paragraphs, words and average paragraph length, updated as you type. No sign-up, and your text never leaves your browser.</p>
+
+<div class="stats" aria-live="polite">
+<div class="stat"><b id="paragraphs">0</b><span>Paragraphs</span></div>
+<div class="stat"><b id="words">0</b><span>Words</span></div>
+<div class="stat"><b id="avgWords">0</b><span>Avg words / paragraph</span></div>
+<div class="stat"><b id="sentences">0</b><span>Sentences</span></div>
+<div class="stat"><b id="characters">0</b><span>Characters with spaces</span></div>
+</div>
+
+<textarea id="text" placeholder="Type or paste your text here…" aria-label="Text to count"></textarea>
+
+<div class="row">
+<button class="primary" id="copy" type="button">Copy text</button>
+<button id="clear" type="button">Clear</button>
+</div>
+
+<h2>Why count paragraphs?</h2>
+<p>Paragraph count shows how your writing is structured. Students use it to check essay requirements, bloggers use it to keep articles scannable, and editors use average paragraph length to spot dense blocks that readers will skip. If one paragraph runs far longer than the rest, it usually holds two ideas that deserve their own space.</p>
+
+<h2>How to use this paragraph counter</h2>
+<p>Paste or type your text in the box above, with a blank line between paragraphs. The paragraph total, word count and average words per paragraph update on every keystroke. If the average climbs well above 150 words, look for a natural break; if every paragraph is a single short line, some can be joined so the piece flows.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How does this counter count paragraphs?</h3>
+<p>A paragraph is a block of text separated from the next block by a blank line. Single line breaks inside a block do not start a new paragraph, which matches how essays, articles and documents are normally structured.</p>
+<h3>How long should a paragraph be?</h3>
+<p>For most writing, about 40–150 words per paragraph works well. Online articles often use shorter paragraphs of two to four sentences so the page is easy to scan on a phone.</p>
+<h3>Is my text uploaded anywhere?</h3>
+<p>No. Counting runs entirely in your browser with JavaScript. Nothing is sent to a server or stored.</p>
+<h3>Need a full word, character or sentence count too?</h3>
+<p>Use the <a href="https://ua2377357-creator.github.io/word-counter/">Free Word Counter Online</a> for word count, keyword density and reading time, the <a href="https://ua2377357-creator.github.io/word-counter/character-counter/">Character Counter With Spaces</a> for character limits, or the <a href="https://ua2377357-creator.github.io/word-counter/sentence-counter/">Sentence Counter</a> for sentence count and average sentence length.</p>
+
+<footer>Free paragraph counter — no sign-up, private, works on phone and desktop.</footer>
+</main>
+<script>
+const t=document.getElementById('text');
+function update(){
+  const s=t.value, trimmed=s.trim();
+  const words=(trimmed.match(/\S+/g)||[]).length;
+  const paragraphs=trimmed?trimmed.split(/\n\s*\n/).filter(x=>/\S/.test(x)).length:0;
+  let sentences=(s.match(/[^.!?۔؟]+[.!?۔؟]+/g)||[]).filter(x=>/\S/.test(x)).length;
+  if(trimmed && sentences===0) sentences=1;
+  document.getElementById('paragraphs').textContent=paragraphs.toLocaleString();
+  document.getElementById('words').textContent=words.toLocaleString();
+  document.getElementById('avgWords').textContent=paragraphs?(words/paragraphs).toFixed(1):'0';
+  document.getElementById('sentences').textContent=sentences.toLocaleString();
+  document.getElementById('characters').textContent=[...s].length.toLocaleString();
+}
+t.addEventListener('input',update);
+document.getElementById('clear').onclick=()=>{t.value='';update();t.focus()};
+document.getElementById('copy').onclick=async e=>{try{await navigator.clipboard.writeText(t.value);e.target.textContent='Copied!';setTimeout(()=>e.target.textContent='Copy text',1500)}catch(_){t.select();document.execCommand('copy')}};
+update();
+</script>
+</body>
+</html>
